@@ -77,11 +77,11 @@ radiant_add_tool(wrmap
 		wiferadiant-library-crnlib
 		wiferadiant-library-webplib
 		wiferadiant-library-stb
+		wiferadiant-library-gamepacklib
 		pugixml::pugixml
 		sourcepp::vtfpp
 		sourcepp::steampp
 		assimp
-		gamepacklib
 		$<$<BOOL:${WIN32}>:ws2_32>
 		$<$<BOOL:${WRMAP_WITH_ERICWTOOLS}>:libqbsp>
 		$<$<BOOL:${WRMAP_WITH_ERICWTOOLS}>:libvis>
