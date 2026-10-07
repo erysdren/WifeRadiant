@@ -81,6 +81,7 @@ radiant_add_tool(wrmap
 		sourcepp::vtfpp
 		sourcepp::steampp
 		assimp
+		gamepacklib
 		$<$<BOOL:${WIN32}>:ws2_32>
 		$<$<BOOL:${WRMAP_WITH_ERICWTOOLS}>:libqbsp>
 		$<$<BOOL:${WRMAP_WITH_ERICWTOOLS}>:libvis>
