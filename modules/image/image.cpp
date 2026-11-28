@@ -38,6 +38,7 @@
 #include "webp.h"
 #include "wal.h"
 #include "wal32.h"
+#include "swl.h"
 
 #include "modulesystem/singletonmodule.h"
 
@@ -384,6 +385,26 @@ typedef SingletonModule<ImageMipAPI, ImageDependencies> ImageMipModule;
 ImageMipModule g_ImageMipModule;
 
 
+class ImageSwlAPI
+{
+	_QERPlugImageTable m_imageswl;
+public:
+	typedef _QERPlugImageTable Type;
+	STRING_CONSTANT( Name, "swl" );
+
+	ImageSwlAPI(){
+		m_imageswl.loadImage = LoadSwl;
+	}
+	_QERPlugImageTable* getTable(){
+		return &m_imageswl;
+	}
+};
+
+typedef SingletonModule<ImageSwlAPI, ImageDependencies> ImageSwlModule;
+
+ImageSwlModule g_ImageSwlModule;
+
+
 extern "C" void RADIANT_DLLEXPORT Radiant_RegisterModules( ModuleServer& server ){
 	initialiseModule( server );
 
@@ -404,4 +425,5 @@ extern "C" void RADIANT_DLLEXPORT Radiant_RegisterModules( ModuleServer& server 
 	g_ImageM32Module.selfRegister();
 	g_ImageSprModule.selfRegister();
 	g_ImageMipModule.selfRegister();
+	g_ImageSwlModule.selfRegister();
 }

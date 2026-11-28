@@ -43,6 +43,7 @@
 #include "md5.h"
 #include "ghoul2.h"
 #include "iqm.h"
+#include "sin.h"
 
 
 class MD3ModelLoader : public ModelLoader
@@ -295,6 +296,34 @@ typedef SingletonModule<ModelVVMAPI, ModelDependencies> ModelVVMModule;
 ModelVVMModule g_ModelVVMModule;
 
 
+class SiNModelLoader : public ModelLoader
+{
+public:
+	scene::Node& loadModel( ArchiveFile& file ) override {
+		return loadSiNModel( file );
+	}
+};
+
+class ModelSiNAPI : public TypeSystemRef
+{
+	SiNModelLoader m_modelsin;
+public:
+	typedef ModelLoader Type;
+	STRING_CONSTANT( Name, "def" );
+
+	ModelSiNAPI(){
+		GlobalFiletypesModule::getTable().addType( Type::Name, Name, filetype_t( "SiN models", "*.def" ) );
+	}
+	ModelLoader* getTable(){
+		return &m_modelsin;
+	}
+};
+
+typedef SingletonModule<ModelSiNAPI, ModelMD5Dependencies> ModelSiNModule;
+
+ModelSiNModule g_ModelSiNModule;
+
+
 extern "C" void RADIANT_DLLEXPORT Radiant_RegisterModules( ModuleServer& server ){
 	initialiseModule( server );
 
@@ -307,4 +336,5 @@ extern "C" void RADIANT_DLLEXPORT Radiant_RegisterModules( ModuleServer& server 
 	g_ModelGLMModule.selfRegister();
 	g_ModelIQMModule.selfRegister();
 	g_ModelVVMModule.selfRegister();
+	g_ModelSiNModule.selfRegister();
 }

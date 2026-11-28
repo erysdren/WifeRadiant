@@ -99,6 +99,7 @@ radiant_add_module(image
 		${PROJECT_SOURCE_DIR}/modules/image/pvr.cpp
 		${PROJECT_SOURCE_DIR}/modules/image/spr.cpp
 		${PROJECT_SOURCE_DIR}/modules/image/stb.cpp
+		${PROJECT_SOURCE_DIR}/modules/image/swl.cpp
 		${PROJECT_SOURCE_DIR}/modules/image/tga.cpp
 		${PROJECT_SOURCE_DIR}/modules/image/vtf.cpp
 		${PROJECT_SOURCE_DIR}/modules/image/wal.cpp
@@ -140,6 +141,7 @@ radiant_add_module(model
 		${PROJECT_SOURCE_DIR}/modules/model/md5.cpp
 		${PROJECT_SOURCE_DIR}/modules/model/mdc.cpp
 		${PROJECT_SOURCE_DIR}/modules/model/mdl.cpp
+		${PROJECT_SOURCE_DIR}/modules/model/sin.cpp
 		${PROJECT_SOURCE_DIR}/modules/model/sourcemdl.cpp
 		${PROJECT_SOURCE_DIR}/modules/model/mdlformat.cpp
 		${PROJECT_SOURCE_DIR}/modules/model/mdlimage.cpp

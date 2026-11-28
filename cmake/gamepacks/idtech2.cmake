@@ -208,7 +208,7 @@ radiant_add_gamepack(sin
 	ENTITIES "quake3"
 	BUILD_MENU_FILENAME "default_build_menu_sin.xml"
 	ARCHIVE_TYPES "sin"
-	TEXTURE_TYPES "pcx" "tga" "wal"
+	TEXTURE_TYPES "swl" "tga"
 	MODEL_TYPES "def"
 	SOUND_TYPES "wav"
 	MAP_TYPES "mapsin"

@@ -47,6 +47,7 @@ directory.
 - [vmap](https://code.idtech.space/vera/vmap)
 - [midna w.](https://superhell.org)
 - [pandoc-ext/include-files](https://github.com/pandoc-ext/include-files)
+- [Paril](https://github.com/Paril/)
 
 ## Supported games
 
