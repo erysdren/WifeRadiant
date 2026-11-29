@@ -291,6 +291,7 @@ void InitPaths( Args& args ){
 	std::vector<CopiedString> basePaths;
 	std::vector<CopiedString> gamePaths;
 	std::vector<CopiedString> pakPaths;
+	std::vector<CopiedString> manifests;
 
 	CopiedString homePath;
 	CopiedString installPath;
@@ -326,6 +327,11 @@ void InitPaths( Args& args ){
 		/* -fs_basepath */
 		while ( args.takeArg( "-fs_basepath" ) ) {
 			AddBasePath( basePaths, args.takeNext() );
+		}
+
+		/* -fs_manifest */
+		while ( args.takeArg( "-fs_manifest" ) ) {
+			insert_unique( manifests, args.takeNext() );
 		}
 
 		/* -fs_game */
@@ -400,6 +406,29 @@ void InitPaths( Args& args ){
 
 	/* this only affects unix */
 	AddHomeBasePath( basePaths, homePath.c_str(), homeBasePath != nullptr? homeBasePath : g_game->homeBasePath );
+
+	/* parse fte manifests */
+	for ( const auto& manifest : manifests ) {
+		/* walk the list of base paths */
+		for ( const auto& basePath : basePaths ) {
+			auto manifestPath = StringStream( basePath, manifest );
+			if ( std::filesystem::exists( manifestPath.c_str() ) ) {
+				if ( LoadScriptFile( manifestPath.c_str(), -1 ) ) {
+					while ( true ) {
+						if ( !GetToken( true ) )
+							break;
+						if ( string_equal_nocase( token, "basegame" ) || string_equal_nocase( token, "gamedir" ) ) {
+							if ( !GetToken( false ) ) {
+								Sys_Warning( "missing path argument on line %d\n", scriptline );
+								break;
+							}
+							insert_unique( gamePaths, StringStream( DirectoryCleaned( token ) ) );
+						}
+					}
+				}
+			}
+		}
+	}
 
 	/* support daemon engine nonsense */
 	const char *pk3ext = strEqual( g_game->arg, "unvanquished" )? "dpk" : "pk3";
