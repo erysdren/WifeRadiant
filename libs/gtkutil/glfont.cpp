@@ -426,7 +426,7 @@ public:
 #endif
 #include "debugging/debugging.h"
 
-// LordHavoc: this is code for direct Xlib bitmap character fetching, as an
+// LadyHavoc: this is code for direct Xlib bitmap character fetching, as an
 // alternative to requiring gtkglarea, it was created due to a lack of this
 // package on SuSE 9.x but this package is now commonly shipping in Linux
 // distributions so this code may be unnecessary, feel free however to enable
