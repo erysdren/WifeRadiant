@@ -1296,6 +1296,8 @@ void Map_New(){
 		SceneChangeNotify();
 	}
 
+	Map_setVersion(g_map, 0);
+
 	FocusViews( g_vector3_identity, 0 );
 
 	g_currentMap = &g_map;
