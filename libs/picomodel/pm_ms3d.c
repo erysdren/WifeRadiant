@@ -326,7 +326,7 @@ static picoModel_t *_ms3d_load( PM_PARAMS_LOAD ){
 		for ( k = 0; k < group->numTriangles; k++ )
 		{
 			TMsTriangle *triangle;
-			unsigned int triangleIndex;
+			unsigned int triangleIndex = 0;
 
 			/* get triangle index */
 			bufptr = GetWord( bufptr,(int *)&triangleIndex );

@@ -269,6 +269,37 @@ radiant_add_library(webplib
 		${PROJECT_SOURCE_DIR}/libs/webplib
 )
 
+# picomodel
+
+radiant_add_library(picomodel
+	SOURCES
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/clip.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/envelope.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/list.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/lwio.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/lwo2.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/lwob.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/pntspols.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/surface.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/vecmath.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/vmap.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/picointernal.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/picomodel.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/picomodules.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_3ds.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_ase.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_fm.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_lwo.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_md2.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_md3.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_mdc.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_ms3d.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_obj.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_terrain.c
+	INCLUDE_DIRECTORIES
+		${PROJECT_SOURCE_DIR}/libs/
+)
+
 # radiant
 
 if(WIN32)

@@ -1496,7 +1496,7 @@ void PicoFreeVertexCombinationHashTable( picoVertexCombinationHash_t **hashTable
 	_pico_free( hashTable );
 }
 
-picoVertexCombinationHash_t *PicoFindVertexCombinationInHashTable( picoVertexCombinationHash_t **hashTable, picoVec3_t xyz, picoVec3_t normal, picoVec3_t st, picoColor_t color ){
+picoVertexCombinationHash_t *PicoFindVertexCombinationInHashTable( picoVertexCombinationHash_t **hashTable, picoVec3_t xyz, picoVec3_t normal, picoVec2_t st, picoColor_t color ){
 	unsigned int hash;
 	picoVertexCombinationHash_t *vertexCombinationHash;
 
@@ -1558,7 +1558,7 @@ picoVertexCombinationHash_t *PicoFindVertexCombinationInHashTable( picoVertexCom
 	return NULL;
 }
 
-picoVertexCombinationHash_t *PicoAddVertexCombinationToHashTable( picoVertexCombinationHash_t **hashTable, picoVec3_t xyz, picoVec3_t normal, picoVec3_t st, picoColor_t color, picoIndex_t index ){
+picoVertexCombinationHash_t *PicoAddVertexCombinationToHashTable( picoVertexCombinationHash_t **hashTable, picoVec3_t xyz, picoVec3_t normal, picoVec2_t st, picoColor_t color, picoIndex_t index ){
 	unsigned int hash;
 	picoVertexCombinationHash_t *vertexCombinationHash;
 
