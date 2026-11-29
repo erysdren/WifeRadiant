@@ -30,6 +30,7 @@
 
 /* dependencies */
 #include "q3map2.h"
+#include <steampp/steampp.h>
 
 /* platform-specific */
 #if defined( __linux__ ) || defined( __APPLE__ )
@@ -37,6 +38,8 @@
 	#include <pwd.h>
 	#define Q_UNIX
 #endif
+
+static steampp::Steam g_steam{};
 
 /*
    some of this code is based off the original q3map port from loki
@@ -422,7 +425,18 @@ void InitPaths( Args& args ){
 								Sys_Warning( "missing path argument on line %d\n", scriptline );
 								break;
 							}
-							insert_unique( gamePaths, StringStream( DirectoryCleaned( token ) ) );
+							if ( string_equal_prefix_nocase( token, "steam:" ) ) {
+								const char* ptr = token + string_length( "steam:" );
+								auto libraryDirs = g_steam.getLibraryDirs();
+								for ( const auto& libraryDir : libraryDirs ) {
+									std::filesystem::path libraryPath = libraryDir / ptr;
+									if ( std::filesystem::exists( libraryPath ) ) {
+										insert_unique( pakPaths, StringStream( DirectoryCleaned( libraryPath.string().c_str() ) ) );
+									}
+								}
+							} else {
+								insert_unique( gamePaths, StringStream( DirectoryCleaned( token ) ) );
+							}
 						}
 					}
 				}

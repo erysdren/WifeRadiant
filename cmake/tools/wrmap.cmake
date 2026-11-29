@@ -79,6 +79,7 @@ radiant_add_tool(wrmap
 		wiferadiant-library-stb
 		pugixml::pugixml
 		sourcepp::vtfpp
+		sourcepp::steampp
 		assimp
 		$<$<BOOL:${WIN32}>:ws2_32>
 		$<$<BOOL:${WRMAP_WITH_ERICWTOOLS}>:libqbsp>
