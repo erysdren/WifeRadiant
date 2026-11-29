@@ -338,16 +338,16 @@ scene::Node& SiNModel_fromBuffer( ArchiveFile& file ){
 
 	while (true)
 	{
-		int argc = 0;
-		std::string tokens[32];
+		const char *tok;
+		std::vector<std::string> tokens;
 
-		tokens[argc++] = tokeniser.getToken();
+		if (!(tok = tokeniser.getToken()))
+			break;
+		tokens.push_back(tok);
 		size_t line = tokeniser.getLine();
 
 		while (true)
 		{
-			const char *tok;
-
 			if (!(tok = tokeniser.getToken()))
 				break;
 			else if (tokeniser.getLine() != line)
@@ -356,7 +356,7 @@ scene::Node& SiNModel_fromBuffer( ArchiveFile& file ){
 				break;
 			}
 
-			tokens[argc++] = tok;
+			tokens.push_back(tok);
 		}
 
 		if (tokens[0].empty())
@@ -373,20 +373,20 @@ scene::Node& SiNModel_fromBuffer( ArchiveFile& file ){
 			origin[1] = atof(tokens[2].c_str());
 			origin[2] = atof(tokens[3].c_str());
 		}
-		else if (string_equal_suffix_nocase(tokens[argc - 1].c_str(), ".sbm"))
+		else if (string_equal_suffix_nocase(tokens.back().c_str(), ".sbm"))
 		{
 			if (model.empty())
-				model = tokens[argc - 1];
+				model = tokens.back();
 		}
-		else if (string_equal_suffix_nocase(tokens[argc - 1].c_str(), ".tga"))
+		else if (string_equal_suffix_nocase(tokens.back().c_str(), ".tga"))
 		{
 			if (skin.empty())
-				skin = tokens[argc - 1];
+				skin = tokens.back();
 		}
-		else if (string_equal_suffix_nocase(tokens[argc - 1].c_str(), ".sam"))
+		else if (string_equal_suffix_nocase(tokens.back().c_str(), ".sam"))
 		{
 			if (anim.empty())
-				anim = tokens[argc - 1];
+				anim = tokens.back();
 		}
 	}
 
