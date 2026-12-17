@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=@PROJECT_NAME@
+Comment=@PROJECT_DESCRIPTION@
+Exec=@RADIANT_INSTALL_PREFIX@/@PROJECT_NAME@.@RADIANT_EXECUTABLE_SUFFIX@ %F
+Icon=@PROJECT_NAME_LOWER@
+Terminal=false
+Type=Application
+Categories=Qt;Development;Utility;

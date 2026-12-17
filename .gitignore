@@ -2,6 +2,7 @@
 /.settings/
 /games/
 /install*/
+/dist/
 /.vscode/
 /.idea/
 /.cache/
