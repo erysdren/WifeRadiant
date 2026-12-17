@@ -167,7 +167,7 @@ static picoModel_t *_gltf_load(PM_PARAMS_LOAD) {
 
 	/* do model setup */
 	PicoSetModelFrameNum(model, frameNum);
-	PicoSetModelNumFrames(model, data->animations_count);
+	PicoSetModelNumFrames(model, 1);
 	PicoSetModelName(model, fileName);
 	PicoSetModelFileName(model, fileName);
 
