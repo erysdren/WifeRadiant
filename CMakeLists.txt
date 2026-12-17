@@ -283,12 +283,14 @@ radiant_add_library(picomodel
 		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/surface.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/vecmath.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/lwo/vmap.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/cgltf/cgltf.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/picointernal.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/picomodel.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/picomodules.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_3ds.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_ase.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_fm.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_gltf.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_lwo.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_md2.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_md3.c

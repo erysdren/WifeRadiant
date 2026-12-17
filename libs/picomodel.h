@@ -169,6 +169,8 @@ enum
 	PICO_PMV_ERROR_VERSION, /* unsupported file version */
 	PICO_PMV_ERROR_SIZE,    /* file size error */
 	PICO_PMV_ERROR_MEMORY,  /* out of memory error */
+	PICO_PMV_ERROR_IO,      /* file i/o error */
+	PICO_PMV_ERROR_LOADER,  /* loader error */
 };
 
 /* convenience (makes it easy to add new params to the callbacks) */
