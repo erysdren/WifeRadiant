@@ -185,3 +185,14 @@ radiant_add_library(picomodel
 	INCLUDE_DIRECTORIES
 		${PROJECT_SOURCE_DIR}/libs/
 )
+
+# gamepacklib
+
+radiant_add_library(gamepacklib
+	SOURCES
+		${PROJECT_SOURCE_DIR}/libs/gamepacklib/gamepacklib.cpp
+	INCLUDE_DIRECTORIES
+		${PROJECT_SOURCE_DIR}/libs/gamepacklib
+	DEPENDENCIES
+		pugixml::pugixml
+)
