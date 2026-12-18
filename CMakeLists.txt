@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.27)
-project(WifeRadiant LANGUAGES C CXX VERSION 2.0.0)
+project(WifeRadiant LANGUAGES C CXX VERSION 2.0.0 DESCRIPTION "The open-source, cross-platform level editor for idTech, Source Engine, and GoldSrc based games.")
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
 # global options
