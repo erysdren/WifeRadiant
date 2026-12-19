@@ -1177,6 +1177,20 @@ public:
 	}
 };
 
+static void AppendOutputToStore(EntityOutput* output) {
+	QStringList list = QString(output->value().c_str()).split(output->separator());
+	list = QStringList{ output->key().c_str() } + list;
+	OutputTreeWidgetItem* item = new OutputTreeWidgetItem( list, output );
+	item->setFlags(item->flags() | Qt::ItemIsEditable);
+	g_entoutputs_store->addTopLevelItem( item );
+}
+
+static void UpdateOutputStore() {
+	// resize to column contents
+	for ( int i = 0; i < 6; i++ )
+		g_entoutputs_store->resizeColumnToContents( i );
+}
+
 void EntityInspector_updateKeyValues(){
 	g_selectedKeyValues.clear();
 	g_selectedDefaultKeyValues.clear();
@@ -1201,15 +1215,9 @@ void EntityInspector_updateKeyValues(){
 		g_entoutputs_store->clear();
 		for ( auto* output : g_selectedOutputs )
 		{
-			QStringList list = QString(output->value().c_str()).split(output->separator());
-			list = QStringList{ output->key().c_str() } + list;
-			OutputTreeWidgetItem* item = new OutputTreeWidgetItem( list, output );
-			item->setFlags(item->flags() | Qt::ItemIsEditable);
-			g_entoutputs_store->addTopLevelItem( item );
+			AppendOutputToStore(output);
 		}
-		// resize to column contents
-		for ( int i = 0; i < 6; i++ )
-			g_entoutputs_store->resizeColumnToContents( i );
+		UpdateOutputStore();
 	}
 
 	for ( EntityAttribute *attr : g_entityAttributes )
@@ -1370,8 +1378,9 @@ void EntityOutputs_AddItem(){
 	} visitor;
 	GlobalSelectionSystem().foreachSelected( visitor );
 	for ( auto* entity : visitor.m_visited ) {
-		entity->addOutput("", "");
+		AppendOutputToStore(entity->addOutput("", ""));
 	}
+	UpdateOutputStore();
 }
 
 void EntityOutputs_RemoveItem(){
