@@ -71,7 +71,7 @@ public:
 	STRING_CONSTANT( Name, "Layers" );
 	Layer *m_currentLayer;
 	Layers() : Layer( "", nullptr ){
-		m_children.emplace_back( "0", this ); // add default layer
+		m_children.emplace_back( "Default Layer", this ); // add default layer
 		m_currentLayer = &m_children.front();
 	}
 	Layers( Layers&& ) noexcept = default; // no copy
