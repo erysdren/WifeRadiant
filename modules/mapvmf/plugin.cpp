@@ -185,6 +185,7 @@ public:
 				// FIXME: do we care about any of this?
 			} else if (string_equal_nocase(key.data(), "visgroups")) {
 				layersParser.read_layers( elem );
+				layersParser.construct_tree();
 			} else if (string_equal_nocase(key.data(), "world") || string_equal_nocase(key.data(), "entity")) {
 				bool hasSolids = false;
 				EntityClass* entityClass = NULL;
@@ -280,7 +281,6 @@ public:
 		}
 
 		GlobalRadiant().Map_setVersion( mapversion );
-		layersParser.construct_tree();
 	}
 	class MapVMFWriteKeyValue : public Entity::Visitor
 	{
@@ -353,6 +353,11 @@ public:
 
 			MapExporter* exporter = Node_getMapExporter( node );
 
+			if (node.m_layer && !node.m_layer->m_isDefault) {
+				auto& editor = solid.addChild("editor");
+				editor["visgroupid"] = node.m_layer->m_ownIndex;
+			}
+
 			// since VMFs are a different beast from MAP files, we need to use Radiant's normal exporter and then do our own thing with it
 			// FIXME: this sucks and could surely be done better.
 			MapVMFTokenWriter writer;
@@ -419,6 +424,10 @@ public:
 							}
 						}
 					}
+					if (node.m_layer && !node.m_layer->m_isDefault) {
+						auto& editor = child.addChild("editor");
+						editor["visgroupid"] = node.m_layer->m_ownIndex;
+					}
 					m_childIndex = m_writer.getChildCount() - 1;
 				}
 			} else if ( Node_isBrush( node ) ) {
@@ -443,18 +452,18 @@ public:
 		writer["versioninfo"]["formatversion"] = 100; // not sure what this corresponds to
 		writer["versioninfo"]["prefab"] = 0; // FIXME: make configurable
 
-#if 0
 		// write visgroups
 		auto* layers = Node_getLayers( root );
 		auto& visgroups = writer.addChild("visgroups");
 		layers->update_ownIndices();
 		layers->forEach([&]( Layer& layer ){
+			if (layer.m_isDefault)
+				return;
 			auto& visgroup = visgroups.addChild("visgroup");
 			visgroup["name"] = layer.m_name.c_str();
 			visgroup["visgroupid"] = layer.m_ownIndex;
 			visgroup["color"] = std::format("{} {} {}", layer.m_color[0], layer.m_color[1], layer.m_color[2]);
 		});
-#endif
 
 		// traverse tree
 		traverse(root, MapVMFWalker( writer, writer.getChildCount() ));
