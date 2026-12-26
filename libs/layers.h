@@ -41,7 +41,8 @@ public:
 	int m_color[ 3 ]{}; // 0 0 0 = default gui color
 	int m_parentIndex = LAYERIDXPARENT; // parent index during map loading // -1 parent = root
 	int m_ownIndex = LAYERIDXPARENT; // own index for map writing and operator== set via update_ownIndices()
-	Layer( const char *name, Layer *parent ) : m_name( name ), m_parent( parent ){
+	bool m_isDefault = false;
+	Layer( const char *name, Layer *parent, bool isDefault = false ) : m_name( name ), m_parent( parent ), m_isDefault( isDefault ){
 	}
 	Layer( Layer&& ) noexcept = default; // no copy
 	bool operator==( const Layer& other ) const {
@@ -71,7 +72,7 @@ public:
 	STRING_CONSTANT( Name, "Layers" );
 	Layer *m_currentLayer;
 	Layers() : Layer( "", nullptr ){
-		m_children.emplace_back( "Default Layer", this ); // add default layer
+		m_children.emplace_back( "Default Layer", this, true ); // add default layer
 		m_currentLayer = &m_children.front();
 	}
 	Layers( Layers&& ) noexcept = default; // no copy
