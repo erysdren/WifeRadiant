@@ -92,6 +92,7 @@ public:
 		}
 
 		m_layers.m_currentLayer = &m_layers.m_children.front();
+		m_layers.update_ownIndices();
 	}
 	bool read_layers( kvpp::KV1ElementReadable<std::string_view>& visgroups ){
 		for ( auto& visgroup : visgroups ) {
@@ -99,6 +100,15 @@ public:
 			layer.m_parentIndex = LAYERIDXPARENT;
 			sscanf(visgroup["color"].getValue().data(), "%d %d %d", &layer.m_color[ 0 ], &layer.m_color[ 1 ], &layer.m_color[ 2 ]);
 			m_visgroupidMap[visgroup["visgroupid"].getValue<int32_t>()] = &layer;
+			// read visgroup children
+			for ( auto& child : visgroup ) {
+				if ( string_equal_nocase( child.getKey().data(), "visgroup" ) ) {
+					auto& childLayer = m_layers.m_children.emplace_back( child["name"].getValue().data(), &layer );
+					childLayer.m_parentIndex = visgroup["visgroupid"].getValue<int32_t>();
+					sscanf(child["color"].getValue().data(), "%d %d %d", &childLayer.m_color[ 0 ], &childLayer.m_color[ 1 ], &childLayer.m_color[ 2 ]);
+					m_visgroupidMap[child["visgroupid"].getValue<int32_t>()] = &childLayer;
+				}
+			}
 		}
 		return true;
 	}
@@ -459,6 +469,16 @@ public:
 		layers->forEach([&]( Layer& layer ){
 			if (layer.m_isDefault)
 				return;
+			for (auto& visgroup : visgroups ) {
+				if (visgroup["visgroupid"].getValue<int32_t>() == layer.m_parent->m_ownIndex) {
+					auto& child = visgroup.addChild("visgroup");
+					child["name"] = layer.m_name.c_str();
+					child["visgroupid"] = layer.m_ownIndex;
+					child["color"] = std::format("{} {} {}", layer.m_color[0], layer.m_color[1], layer.m_color[2]);
+					return;
+				}
+			}
+
 			auto& visgroup = visgroups.addChild("visgroup");
 			visgroup["name"] = layer.m_name.c_str();
 			visgroup["visgroupid"] = layer.m_ownIndex;
