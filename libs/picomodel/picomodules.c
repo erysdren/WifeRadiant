@@ -51,6 +51,7 @@ extern const picoModule_t picoModuleFM;
 extern const picoModule_t picoModuleLWO;
 extern const picoModule_t picoModuleTerrain;
 extern const picoModule_t picoModuleGLTF;
+extern const picoModule_t picoModuleFBX;
 
 
 
@@ -68,6 +69,7 @@ const picoModule_t *picoModules[] =
 	&picoModuleTerrain, /* picoterrain object */
 	&picoModuleOBJ,     /* wavefront object */
 	&picoModuleGLTF,    /* khronos group gltf */
+	&picoModuleFBX,     /* autodesk fbx */
 	NULL                /* arnold */
 };
 
