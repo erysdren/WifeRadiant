@@ -174,6 +174,7 @@ radiant_add_library(picomodel
 		${PROJECT_SOURCE_DIR}/libs/picomodel/picomodules.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_3ds.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_ase.c
+		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_fbx.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_fm.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_gltf.c
 		${PROJECT_SOURCE_DIR}/libs/picomodel/pm_lwo.c
