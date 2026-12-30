@@ -134,6 +134,7 @@ static int _gltf_canload(PM_PARAMS_CANLOAD) {
  */
 static picoModel_t *_gltf_load(PM_PARAMS_LOAD) {
 	picoModel_t *model = NULL;
+	picoShader_t** shaders = NULL;
 	cgltf_data* data = NULL;
 	cgltf_result result;
 
@@ -171,21 +172,41 @@ static picoModel_t *_gltf_load(PM_PARAMS_LOAD) {
 	PicoSetModelName(model, fileName);
 	PicoSetModelFileName(model, fileName);
 
+	/* iterate over materials */
+	if (data->materials) {
+		shaders = _pico_alloc(data->materials_count * sizeof(picoShader_t*));
+		for (cgltf_size i = 0; i < data->materials_count; i++) {
+			shaders[i] = PicoNewShader(model);
+			PicoSetShaderName(shaders[i], data->materials[i].name);
+		}
+	}
+
 	/* iterate over meshes */
 	for (cgltf_size i = 0; i < data->meshes_count; i++) {
-		picoSurface_t* dstSurface = PicoNewSurface(model);
 		cgltf_mesh* srcMesh = &data->meshes[i];
-
-		/* we only take triangles */
-		PicoSetSurfaceType(dstSurface, PICO_TRIANGLES);
 
 		/* iterate over primitives */
 		for (cgltf_size j = 0; j < srcMesh->primitives_count; j++) {
-			cgltf_primitive* srcPrimitive = &srcMesh->primitives[j];
+			picoSurface_t* dstSurface;
+			cgltf_primitive* srcPrimitive;
+
+			/* get source primitive */
+			srcPrimitive = &srcMesh->primitives[j];
 
 			/* check primitive type */
 			if (srcPrimitive->type != cgltf_primitive_type_triangles)
 				continue;
+
+			/* allocate surface */
+			dstSurface = PicoNewSurface(model);
+
+			/* we only take triangles */
+			PicoSetSurfaceType(dstSurface, PICO_TRIANGLES);
+
+			/* set shader */
+			if (srcPrimitive->material) {
+				PicoSetSurfaceShader(dstSurface, shaders[srcPrimitive->material - data->materials]);
+			}
 
 			/* get accessors */
 			const cgltf_accessor* positionAccessor = cgltf_find_accessor(srcPrimitive, cgltf_attribute_type_position, 0);
@@ -295,6 +316,7 @@ static picoModel_t *_gltf_load(PM_PARAMS_LOAD) {
 	}
 
 	/* return allocated pico model */
+	_pico_free(shaders);
 	cgltf_free(data);
 	return model;
 }
