@@ -24,7 +24,9 @@ Nightly, weekly, and monthly builds can be found [on my Patreon](https://www.pat
 ## Compiling
 
 On Linux, building requires the `libxml2-devel`, `qt6-qtbase-devel` and `qt6-svg-dev` packages
-(note that package names vary by distro).
+(note that package names vary by distro). The following steps also work for Windows
+when using [MSYS2](https://www.msys2.org/) and GCC. Visual Studio/MSVC builds
+have linker issues that have not yet been resolved. Your mileage may vary.
 
 ```bash
 cmake -Bbuild -S.
@@ -68,7 +70,7 @@ directory.
 
 - Load VMF maps
 	- FIXME: Discards Displacements.
-	- FIXME: Discards Visgroups.
+	- ~~FIXME: Discards Visgroups.~~
 	- FIXME: Discards some metadata, like `viewsettings` and `mapversion`.
 	- FIXME: Discards Cordons.
 	- FIXME: Discards Cameras.
@@ -104,8 +106,6 @@ directory.
 - Source Entity I/O
 	- Mostly a UI issue. In the short term it will be better to just document the plaintext format of I/O strings, and make sure they don't get merged in the saved VMF.
 	- **NOTE**: All Source Entity I/O strings have the following format: `target,inputName,dataString,delayinSeconds,numUses`, so you could enter them manually as entity keys.
-- Visgroups
-	- May require some restructuring of Radiant internals to achieve. Radiant's "layers" system doesn't seem to be the same.
 - Decals
 	- Probably should look at [TrenchBroom](https://github.com/TrenchBroom/TrenchBroom/)'s implementation for reference.
 - Instances
